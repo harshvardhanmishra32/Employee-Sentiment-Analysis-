@@ -1,0 +1,98 @@
+{
+  "dataset_rows": 2191,
+  "unique_employees": 10,
+  "months_covered": 24,
+  "sentiment_distribution": {
+    "Neutral": 1563,
+    "Positive": 497,
+    "Negative": 131
+  },
+  "sklearn_probe": {
+    "cv_accuracy": 0.7669,
+    "cv_macro_f1": 0.571,
+    "top_terms": {
+      "Negative": [
+        "wrong",
+        "08",
+        "sorry",
+        "asshole",
+        "doesn",
+        "fuck",
+        "shit",
+        "unavailable",
+        "dues",
+        "sucks"
+      ],
+      "Neutral": [
+        "fw",
+        "30",
+        "think",
+        "power",
+        "2001",
+        "draft",
+        "10",
+        "00",
+        "info",
+        "report"
+      ],
+      "Positive": [
+        "great",
+        "thanks",
+        "hope",
+        "good",
+        "congratulations",
+        "sally",
+        "happy",
+        "thank",
+        "sounds",
+        "nice"
+      ]
+    }
+  },
+  "flight_risk_employees": [
+    "john.arnold@enron.com",
+    "rhonda.denton@enron.com"
+  ],
+  "regression": {
+    "train_metrics": {
+      "r2": 0.2785,
+      "adj_r2": 0.2428,
+      "rmse": 1.3924,
+      "mae": 1.046
+    },
+    "test_metrics": {
+      "r2": 0.3266,
+      "adj_r2": 0.1671,
+      "rmse": 1.7161,
+      "mae": 1.2671
+    },
+    "cv_r2_mean": 0.2224,
+    "cv_r2_std": 0.0943,
+    "cv_rmse_mean": 1.5089,
+    "ridge_test_metrics": {
+      "r2": 0.2974,
+      "adj_r2": 0.131,
+      "rmse": 1.7529,
+      "mae": 1.3002
+    },
+    "ridge_alpha": 41.7532,
+    "temporal_2010_to_2011_metrics": {
+      "r2": 0.2745,
+      "adj_r2": 0.2152,
+      "rmse": 1.5609,
+      "mae": 1.182
+    },
+    "fixed_effects_test_metrics": {
+      "r2": 0.336,
+      "adj_r2": -0.0762,
+      "rmse": 1.7041,
+      "mae": 1.291
+    },
+    "full_15_feature_test_metrics": {
+      "r2": 0.2945,
+      "adj_r2": -0.0362,
+      "rmse": 1.7565,
+      "mae": 1.2883
+    }
+  }
+}

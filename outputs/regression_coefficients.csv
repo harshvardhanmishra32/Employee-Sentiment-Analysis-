@@ -1,0 +1,11 @@
+feature,std_coef,std_err,t_stat,p_value,significant_05,unscaled_coef
+(Intercept),1.525,0.095,16.05,0.0,False,
+message_count,0.9237,0.0978,9.4471,0.0,True,0.135377
+avg_exclamation_count,0.1627,0.0971,1.6752,0.0952,False,1.000063
+reply_fwd_rate,0.1599,0.1052,1.5195,0.13,False,0.874673
+time_index,0.1463,0.0973,1.5041,0.1339,False,0.018646
+avg_question_count,-0.1171,0.0985,-1.1881,0.236,False,-0.05967
+weekend_rate,-0.1117,0.0968,-1.1532,0.25,False,-0.251542
+avg_body_word_count,0.0979,0.1027,0.953,0.3416,False,0.004475
+no_subject_rate,-0.0303,0.0994,-0.3044,0.7611,False,-0.568611
+avg_subject_char_len,-0.0195,0.0992,-0.1969,0.8441,False,-0.004993

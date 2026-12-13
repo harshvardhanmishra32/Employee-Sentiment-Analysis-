@@ -1,0 +1,11 @@
+from,is_flight_risk,max_neg_in_30d,max_neg_in_31d_diff,max_neg_in_calendar_month,calendar_months_4plus_neg,total_negative_emails,trigger_episodes_count,first_trigger_date,peak_window_start,peak_window_end
+john.arnold@enron.com,True,4,4,4,2010-06,18,2,2010-06-21,2010-06-06,2010-06-21
+rhonda.denton@enron.com,True,4,4,3,None,11,1,2011-01-01,2010-12-24,2011-01-01
+bobette.riner@ipgdirect.com,False,3,3,3,None,19,0,,2010-08-26,2010-09-16
+lydia.delgado@enron.com,False,3,3,2,None,17,0,,2011-04-16,2011-05-04
+patti.thompson@enron.com,False,3,3,3,None,14,0,,2010-04-11,2010-05-02
+sally.beck@enron.com,False,2,2,2,None,13,0,,2010-01-23,2010-02-15
+johnny.palmer@enron.com,False,2,2,2,None,11,0,,2010-02-09,2010-03-10
+kayne.coulter@enron.com,False,2,2,2,None,11,0,,2010-12-31,2011-01-07
+don.baughman@enron.com,False,2,2,2,None,9,0,,2010-04-13,2010-05-03
+eric.bass@enron.com,False,2,2,1,None,8,0,,2011-05-17,2011-06-09

@@ -1,0 +1,4 @@
+from,window_start,window_end,span_days,negative_count_in_window
+john.arnold@enron.com,2010-06-06,2010-06-21,16,4
+john.arnold@enron.com,2010-06-14,2010-07-11,28,4
+rhonda.denton@enron.com,2010-12-24,2011-01-01,9,4
