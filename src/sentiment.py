@@ -12,6 +12,7 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import accuracy_score, classification_report, f1_score
 from sklearn.model_selection import GroupKFold
+from textblob import TextBlob
 from transformers import AutoModelForSequenceClassification, AutoTokenizer
 
 from src.analytics import SENTIMENT_TO_SCORE
@@ -172,4 +173,48 @@ def validate_with_sklearn_probe(df: pd.DataFrame, n_splits: int = 5) -> Dict[str
         "cv_macro_f1": round(macro_f1, 4),
         "classification_report": report,
         "top_terms": top_terms,
+    }
+
+
+def compute_textblob_baseline(
+    df: pd.DataFrame, pos_threshold: float = 0.05, neg_threshold: float = -0.05
+) -> pd.DataFrame:
+    """Compute TextBlob lexicon polarity/subjectivity baseline alongside RoBERTa labels."""
+    out = df.copy()
+    polarities: List[float] = []
+    subjectivities: List[float] = []
+    tb_labels: List[str] = []
+
+    for non_sub, txt in zip(out["is_non_substantive"], out["model_text"]):
+        if non_sub or not str(txt).strip():
+            polarities.append(0.0)
+            subjectivities.append(0.0)
+            tb_labels.append("Neutral")
+        else:
+            tb = TextBlob(str(txt)).sentiment
+            pol = float(tb.polarity)
+            subj = float(tb.subjectivity)
+            polarities.append(round(pol, 4))
+            subjectivities.append(round(subj, 4))
+            if pol > pos_threshold:
+                tb_labels.append("Positive")
+            elif pol < neg_threshold:
+                tb_labels.append("Negative")
+            else:
+                tb_labels.append("Neutral")
+
+    out["textblob_polarity"] = polarities
+    out["textblob_subjectivity"] = subjectivities
+    out["textblob_sentiment"] = tb_labels
+    return out
+
+
+def compare_roberta_vs_textblob(df: pd.DataFrame) -> Dict[str, object]:
+    """Compare PyTorch RoBERTa sentiment labels against the TextBlob lexicon baseline."""
+    agreement = float((df["sentiment"] == df["textblob_sentiment"]).mean())
+    crosstab = pd.crosstab(df["sentiment"], df["textblob_sentiment"])
+    return {
+        "agreement": round(agreement, 4),
+        "textblob_distribution": df["textblob_sentiment"].value_counts().to_dict(),
+        "crosstab": crosstab,
     }

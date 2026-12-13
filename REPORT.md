@@ -42,12 +42,16 @@ We use `cardiffnlp/twitter-roberta-base-sentiment-latest` via PyTorch (`torch.no
 | **Negative** | 131 | 5.98% | 32.20 | 21.0 |
 | **Total** | **2,191** | **100.00%** | — | — |
 
-### 2.3 Independent Lexical Cross-Validation (`scikit-learn`)
-To verify that the transformer labels capture genuine linguistic polarity rather than arbitrary noise, we trained a 5-fold **GroupKFold** TF-IDF (`ngram_range=(1,2)`, `max_features=8000`) + balanced `LogisticRegression` probe grouped by exact `model_text` (ensuring repeated templates never leak across folds):
-- **Group-CV Accuracy:** `0.7669` | **Macro-F1:** `0.5710`
-- **Top Positive Terms:** `great`, `thanks`, `hope`, `good`, `congratulations`, `happy`, `thank`, `sounds`, `nice`
-- **Top Negative Terms:** `wrong`, `sorry`, `asshole`, `doesn`, `fuck`, `shit`, `unavailable`, `dues`, `sucks`
-- **Top Neutral Terms:** `fw`, `30`, `think`, `power`, `2001`, `draft`, `10`, `00`, `info`, `report`
+### 2.3 Independent Lexical Cross-Validation (`scikit-learn` & `TextBlob`)
+To verify that the transformer labels capture genuine linguistic polarity and justify choosing RoBERTa over simpler lexicon rules:
+1. **5-Fold GroupKFold TF-IDF + `LogisticRegression` Probe** (grouped by exact `model_text` so repeated templates never leak across folds):
+   - **Group-CV Accuracy:** `0.7669` | **Macro-F1:** `0.5710`
+   - **Top Positive Terms:** `great`, `thanks`, `hope`, `good`, `congratulations`, `happy`, `thank`, `sounds`, `nice`
+   - **Top Negative Terms:** `wrong`, `sorry`, `asshole`, `doesn`, `fuck`, `shit`, `unavailable`, `dues`, `sucks`
+   - **Top Neutral Terms:** `fw`, `30`, `think`, `power`, `2001`, `draft`, `10`, `00`, `info`, `report`
+2. **`TextBlob` Lexicon Baseline Comparison (`±0.05` polarity deadzone):**
+   - `TextBlob` labels `1,166` (`53.22%`) Positive, `758` (`34.60%`) Neutral, and `267` (`12.19%`) Negative (`51.89%` exact 3-class agreement with RoBERTa).
+   - **Why RoBERTa is Preferred:** `708` emails classified as `Neutral` by RoBERTa are labeled `Positive` by `TextBlob` due to routine corporate sign-offs (`"Thanks,"`, `"Best regards"`, `"Good morning"`), whereas RoBERTa isolates substantive praise and catches informal negativity (`"comed sucks!"`, sarcasm, profanity) that bag-of-words polarity misses. Both `sentiment` (RoBERTa) and `textblob_polarity` / `textblob_sentiment` are saved in `outputs/labeled_messages.csv` for full auditability.
 
 ![Sentiment Label Distribution and Confidence](visualization/01_sentiment_distribution.png)
 

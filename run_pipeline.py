@@ -16,7 +16,12 @@ from src.analytics import (
 )
 from src.modeling import build_monthly_feature_table, run_regression_analysis
 from src.preprocessing import preprocess_messages
-from src.sentiment import label_sentiment_roberta, validate_with_sklearn_probe
+from src.sentiment import (
+    compare_roberta_vs_textblob,
+    compute_textblob_baseline,
+    label_sentiment_roberta,
+    validate_with_sklearn_probe,
+)
 from src.visualizations import generate_all_visualizations
 
 
@@ -38,8 +43,14 @@ def main() -> None:
     print(f"[2/6] Running PyTorch RoBERTa sentiment labeling ({model_name})...")
     t_lbl = time.time()
     labeled_df = label_sentiment_roberta(prep_df, model_name=model_name, seed=seed)
+    labeled_df = compute_textblob_baseline(labeled_df)
+    tb_cmp = compare_roberta_vs_textblob(labeled_df)
     print(f"      Labeled {len(labeled_df)} messages in {time.time() - t_lbl:.2f}s")
-    print("      Sentiment counts:", labeled_df["sentiment"].value_counts().to_dict())
+    print("      RoBERTa counts:", labeled_df["sentiment"].value_counts().to_dict())
+    print(
+        f"      TextBlob baseline counts: {tb_cmp['textblob_distribution']} "
+        f"(agreement={tb_cmp['agreement']:.4f})"
+    )
 
     print("      Running scikit-learn TF-IDF + LogisticRegression group-CV consistency probe...")
     probe_results = validate_with_sklearn_probe(labeled_df)
@@ -59,6 +70,9 @@ def main() -> None:
         "prob_negative",
         "prob_neutral",
         "prob_positive",
+        "textblob_polarity",
+        "textblob_subjectivity",
+        "textblob_sentiment",
         "year_month",
         "clean_subject",
         "clean_body",
@@ -95,6 +109,10 @@ def main() -> None:
         "unique_employees": int(labeled_df["from"].nunique()),
         "months_covered": int(labeled_df["year_month"].nunique()),
         "sentiment_distribution": labeled_df["sentiment"].value_counts().to_dict(),
+        "textblob_baseline": {
+            "distribution": tb_cmp["textblob_distribution"],
+            "agreement_with_roberta": tb_cmp["agreement"],
+        },
         "sklearn_probe": {
             "cv_accuracy": probe_results["cv_accuracy"],
             "cv_macro_f1": probe_results["cv_macro_f1"],

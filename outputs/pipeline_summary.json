@@ -7,6 +7,14 @@
     "Positive": 497,
     "Negative": 131
   },
+  "textblob_baseline": {
+    "distribution": {
+      "Positive": 1166,
+      "Neutral": 758,
+      "Negative": 267
+    },
+    "agreement_with_roberta": 0.5189
+  },
   "sklearn_probe": {
     "cv_accuracy": 0.7669,
     "cv_macro_f1": 0.571,
